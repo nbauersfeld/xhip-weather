@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2a78d6">
 <style>
-/* Wie /wetter in xhip, aber ohne Tailscale: die Werte schickt xhip alle 10 min an ntfy (07.11.2026) */
+/* Wie /wetter in xhip, aber ohne Tailscale: die Werte schickt xhip alle 15 min an ntfy (07.11.2026, seit 07.12. 15 statt 10) */
 :root {
   --bg: #f9f9f7; --text: #1d1d1b; --muted: #6b6b66; --warn: #a35200; --akzent: #2a78d6;
 }
@@ -54,8 +54,9 @@ body {
 <p id="stand">verbinde …</p>
 <script>
 "use strict";
-const ALT_MIN = 15;        // Messung aelter: deutlich sagen (morgens nicht den Wert von gestern Abend)
-const STUMM_MIN = 25;      // xhip sendet alle 10 min; laenger nichts: der Rechner schickt nicht
+// xhip sendet alle 15 min; die Messung ist beim Senden schon ein paar Minuten alt - darunter kein Alarm
+const ALT_MIN = 25;        // Messung aelter: deutlich sagen (morgens nicht den Wert von gestern Abend)
+const STUMM_MIN = 35;      // laenger keine Nachricht: der Rechner schickt nicht (eine darf ausfallen)
 const NEU_S = 60;          // so oft nachfragen, solange die Seite offen ist
 const zahl = (w, st) => w.toLocaleString("de-DE", {minimumFractionDigits: st, maximumFractionDigits: st});
 const uhr = d => d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
